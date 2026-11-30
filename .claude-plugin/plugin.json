@@ -1,7 +1,7 @@
 {
   "name": "arivali",
   "displayName": "Arivali Books",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Find, price and order Arivali school guides and exam books (Tamil and English medium).",
   "author": { "name": "Arivali", "url": "https://www.arivali.in" }
 }

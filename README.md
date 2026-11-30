@@ -1,18 +1,26 @@
-# Arivali Books plugin
+# Arivali Books
 
-A ChatGPT and Claude plugin for the Arivali bookstore (www.arivali.in): Tamil Nadu school guides and exam books in Tamil and English medium. It bundles two skills (shop rules and first-time setup) with the Arivali MCP connector, which has no sign-in and offers search, book details, policies, contact details, quotes and orders with a UPI payment link.
+Find, price and order Arivali's Tamil Nadu school guides, practice books, question banks and exam books (Tamil and English medium) from a conversation with Claude or ChatGPT.
 
-## Layout
+## Use it
 
-- `plugin.json`, `mcp.json`: ChatGPT (portable Agent Plugins format, OpenAI extras under `extensions.com.openai`)
-- `.claude-plugin/plugin.json`, `.mcp.json`: Claude
-- `skills/`: shared by both
+- Ask "Set up Arivali" for a short guided start: pick your language (English, தமிழ் or Tanglish), tell it your standard or exam and medium, and see matching books and free samples.
+- Ask "Show me the Arivali store" to browse every book in a visual store: filter by standard and medium, add books to a cart, see the total with discount and postage, and place the order.
+- Or just ask, e.g. "10th maths guide price?", "free sample for 9th science" or "how much is postage for 3 books?".
 
-## Connector URL
+Orders are paid with a UPI payment link that is shown in the conversation and also sent to the customer's WhatsApp. Books ship within 1–2 days of payment.
 
-Testing uses the sandbox, `https://sandbox.arivali.in/mcp/public`. For production, change the URL in both `mcp.json` and `.mcp.json` to `https://www.arivali.in/mcp/public`.
+## Data
 
-## Install for testing
+The plugin connects to Arivali's MCP server at `https://www.arivali.in/mcp/public`, with no sign-in. Searches and book questions send only the search words. Placing an order sends the customer's name, WhatsApp number and delivery address, which Arivali uses to fulfil the order and send order updates on WhatsApp. Arivali's privacy policy is at https://www.arivali.in/store/privacy and its terms at https://www.arivali.in/store/terms.
 
-- Claude: zip this folder, then Customize > Plugins > Add > Upload plugin, and connect the "arivali" connector on the plugin's Connectors tab.
-- ChatGPT: install from a local folder in the ChatGPT desktop app.
+## What's inside
+
+- `skills/arivali-shop`: how to search, quote and order, in the customer's language.
+- `skills/arivali-setup`: the first-time setup flow.
+- `.claude-plugin/plugin.json` and `.mcp.json`: the Claude manifest and connector.
+- `plugin.json` and `mcp.json`: the ChatGPT manifest and connector (portable Agent Plugins format).
+
+## Support
+
+Contact Arivali at https://www.arivali.in/store/contact.

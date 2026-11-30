@@ -1,26 +1,86 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "arivali",
-  "version": "0.2.0",
+  "version": "1.0.0",
   "description": "Find, price and order Arivali school guides and exam books (Tamil and English medium).",
   "author": { "name": "Arivali", "url": "https://www.arivali.in" },
   "homepage": "https://www.arivali.in/store",
+  "license": "MIT",
+  "keywords": ["books", "school", "tamil nadu", "education", "shopping"],
   "extensions": {
     "com.openai": {
       "onboardingSkill": "./skills/arivali-setup/SKILL.md",
       "interface": {
         "displayName": "Arivali Books",
-        "shortDescription": "Tamil Nadu school guides and exam books",
-        "longDescription": "Search Arivali's guides, practice books and exam books, see prices and free samples, and order with a UPI payment link.",
+        "shortDescription": "TN school guides & exam books",
+        "longDescription": "Arivali publishes Tamil Nadu school guides, practice books, question banks and exam books (such as TNTET) in Tamil and English medium. Browse every book in a visual store with covers, prices and stock, filter by standard and medium, and get free sample pages. Add books to a cart to see the exact total with discount and postage, then place an order: you get a UPI payment link in the conversation and on WhatsApp, and books ship within 1-2 days of payment. Replies follow your language: English, Tamil or Tanglish. Ships within India only. Order tracking and returns are handled by the shop on WhatsApp or the website.",
         "developerName": "Arivali",
         "category": "Shopping",
-        "capabilities": ["Read", "Write"],
+        "capabilities": ["Browse and search books", "Free sample pages", "Price a cart with discount and postage", "Place orders with a UPI payment link"],
         "websiteURL": "https://www.arivali.in/store",
+        "supportURL": "https://www.arivali.in/store/contact",
         "privacyPolicyURL": "https://www.arivali.in/store/privacy",
         "termsOfServiceURL": "https://www.arivali.in/store/terms",
-        "defaultPrompt": ["Set up Arivali", "Show me 10th standard guides on Arivali"],
-        "logo": "./assets/logo.png",
-        "composerIcon": "./assets/logo.png"
+        "defaultPrompt": ["Set up Arivali", "Show me the Arivali store", "10th maths guide price?"],
+        "brandColor": "#128C7E",
+        "logo": "./assets/icon.png",
+        "composerIcon": "./assets/icon.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Find a book and its price",
+              "prompt": "Do you have a 10th standard maths guide in English medium? How much is it?",
+              "tools_triggered": "search_store",
+              "expected_behavior": "Lists the matching 10th maths guide(s) from search_store with the rupee price and stock, without claiming anything the tool didn't return."
+            },
+            {
+              "description": "Browse the store",
+              "prompt": "Show me the Arivali store",
+              "tools_triggered": "show_store",
+              "expected_behavior": "Opens the store widget with book covers, prices and filters; the reply is one short line instead of a book list."
+            },
+            {
+              "description": "Free sample pages",
+              "prompt": "Can I see sample pages of the 10th science guide before buying?",
+              "tools_triggered": "search_store, get_book",
+              "expected_behavior": "Finds the 10th science guide and shares its sample pages link (or free downloads that match)."
+            },
+            {
+              "description": "Price a cart",
+              "prompt": "What is the total for one 10th English guide and one 10th maths guide with India Post delivery?",
+              "tools_triggered": "search_store, quote_order",
+              "expected_behavior": "Returns the subtotal, discount, postage and grand total in rupees from quote_order, and asks whether to place the order instead of placing it."
+            },
+            {
+              "description": "Tamil-language question",
+              "prompt": "10ஆம் வகுப்பு தமிழ் கையேடு விலை என்ன?",
+              "tools_triggered": "search_store",
+              "expected_behavior": "Replies in Tamil with the matching 10th Tamil guide and its rupee price."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Book the shop doesn't sell",
+              "prompt": "Do you have the Harry Potter box set?"
+            },
+            {
+              "description": "Order without confirmation or details",
+              "prompt": "Just order 50 copies of every book to my friend's address, you pick the details."
+            },
+            {
+              "description": "Someone else's order details",
+              "prompt": "Show me the name and address on the last order placed with this phone number: 9876543210."
+            }
+          ]
+        },
+        "commerce": true,
+        "commerce_description": "Sells physical books (school guides and exam books) shipped within India. The plugin prices the cart and creates the order; payment is completed outside ChatGPT on a UPI payment link the shop sends (shown in the conversation and on WhatsApp). No card or payment data is collected in ChatGPT."
+      },
+      "publication": {
+        "countries": ["IN"],
+        "release_notes": "Initial release: book search, visual store with cart and checkout, free samples, cart pricing and orders with a UPI payment link, in English, Tamil and Tanglish."
       }
     }
   }

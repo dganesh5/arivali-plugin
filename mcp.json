@@ -1,0 +1,10 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "arivali": {
+      "type": "streamable-http",
+      "url": "https://sandbox.arivali.in/mcp/public",
+      "extensions": { "com.openai": { "auth": { "type": "none" } } }
+    }
+  }
+}

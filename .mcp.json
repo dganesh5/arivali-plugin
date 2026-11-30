@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "arivali": {
+      "type": "http",
+      "url": "https://sandbox.arivali.in/mcp/public"
+    }
+  }
+}

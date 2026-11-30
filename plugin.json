@@ -1,0 +1,27 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "arivali",
+  "version": "0.1.0",
+  "description": "Find, price and order Arivali school guides and exam books (Tamil and English medium).",
+  "author": { "name": "Arivali", "url": "https://www.arivali.in" },
+  "homepage": "https://www.arivali.in/store",
+  "extensions": {
+    "com.openai": {
+      "onboardingSkill": "./skills/arivali-setup/SKILL.md",
+      "interface": {
+        "displayName": "Arivali Books",
+        "shortDescription": "Tamil Nadu school guides and exam books",
+        "longDescription": "Search Arivali's guides, practice books and exam books, see prices and free samples, and order with a UPI payment link.",
+        "developerName": "Arivali",
+        "category": "Shopping",
+        "capabilities": ["Read", "Write"],
+        "websiteURL": "https://www.arivali.in/store",
+        "privacyPolicyURL": "https://www.arivali.in/store/privacy",
+        "termsOfServiceURL": "https://www.arivali.in/store/terms",
+        "defaultPrompt": ["Set up Arivali", "Show me 10th standard guides on Arivali"],
+        "logo": "./assets/logo.png",
+        "composerIcon": "./assets/logo.png"
+      }
+    }
+  }
+}

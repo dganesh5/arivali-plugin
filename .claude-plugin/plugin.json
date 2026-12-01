@@ -6,5 +6,7 @@
   "author": { "name": "Arivali", "url": "https://www.arivali.in" },
   "homepage": "https://www.arivali.in/store",
   "license": "MIT",
+  "icon": ".claude-plugin/icon.png",
+  "privacyPolicyUrl": "https://www.arivali.in/store/privacy",
   "keywords": ["books", "school", "tamil nadu", "education", "shopping"]
 }
